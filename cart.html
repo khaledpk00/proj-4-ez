@@ -1,0 +1,311 @@
+<body>
+  <nav>
+
+    <div style="background-color:rgb(100, 63, 194); text-align: center;" class="navebare">
+      <button class="navebtn">
+        <a class="GoBackToShop" style="text-decoration: none; font-size: 20px; color:black;" href="index.html">Go Back
+          To Shop</a>
+      </button>
+    </div>
+    <!-- ////////--price--///////// -->
+    <div class="cart-total"></div>
+
+  </nav>
+
+  <!-- مكان عرض المنتجات -->
+  <div class="contaner"></div>
+
+  <!-- ----------favorats--------------- -->
+
+<div class="favorites-box">
+  <h2 class="fav-title">⭐ Your Favorites</h2>
+  <div class="favorites"></div>
+</div>
+
+
+  <!-- ////--css--//////// -->
+  <style>
+    .navebare {
+      padding: 20px;
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      height: 50px;
+      border-radius: 10px;
+    }
+
+    .navebtn {
+      background: #6c3cda;
+      color: #fff;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .navebtn:hover {
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .navebtn:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* -- total-price-- */
+
+    .cart-total {
+      position: fixed;
+      left: 50%;
+      top: 12px;
+      margin: 0;
+      padding: 15px 25px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      background: #6c3cda;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: 0.5s;
+      z-index: 999;
+    }
+
+    .cart-total:hover {
+
+      transform: translateY(-10px);
+      box-shadow: 5px 5px 20px black;
+      background-color: #773ffa;
+    }
+
+    /* ------ */
+
+    .card {
+
+      height: 200px;
+      display: flex;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin: 15px 0;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .card:hover {
+      transition: 0.4s;
+      background-color: rgba(36, 25, 58, 0.268);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-content {
+      flex: 2;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .card-content h3 {
+      margin: 0 0 10px;
+      font-size: 1.4rem;
+      color: #333;
+    }
+
+    .card-content p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .actions {
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: #6c3cda;
+      color: #fff;
+      border: none;
+      padding: .6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .3s ease, transform .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-img {
+      width: 250px;
+      flex-shrink: 0;
+      transform: skew(5deg);
+      margin-right: 50px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 50px;
+      color: #250d50;
+    }
+
+
+
+    /* ---------- Favorites Section ---------- */
+.favorites {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.fav-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fav-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.fav-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.fav-info {
+  flex: 1;
+  text-align: left;
+}
+
+.fav-info span {
+  display: block;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.fav-info small {
+  color: #666;
+}
+
+.fav-card button {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.fav-card button:hover {
+  background: #cc0000;
+}
+
+.empty-msg {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #555;
+  grid-column: 1 / -1;
+}
+.fav-title {
+  margin: 40px 0 20px;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  color: #6c3cda;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.favorites-box {
+  background: #f9f6ff; /* بنفسجي فاتح */
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 40px auto;
+  max-width: 800px;
+}
+
+.fav-title {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  color: #6c3cda;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.favorites .fav-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.favorites .fav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.favorites .fav-card img {
+  border-radius: 8px;
+  margin-right: 15px;
+}
+
+.favorites .fav-card span {
+  flex: 1;
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.favorites .fav-card button {
+  background: #e63946;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.favorites .fav-card button:hover {
+  background: #b81f2f;
+}
+
+
+  </style>
+  <script src="js/cart.js"></script>
+</body>
